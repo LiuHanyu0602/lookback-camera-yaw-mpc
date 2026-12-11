@@ -1,0 +1,7 @@
+replicate,method,lambda_lock,lambda_lock_lookback,lookback_period,lookback_duration,weight_phase_offset,horizon_steps,run_id
+1,timing_aligned,0.25,2.0,8.0,1.5,0.0,3,timing_timing_aligned_r1_20261124_140226
+1,timing_shifted_nonlookback,0.25,2.0,8.0,1.5,4.0,3,timing_timing_shifted_nonlookback_r1_20261124_140226
+2,timing_shifted_nonlookback,0.25,2.0,8.0,1.5,4.0,3,timing_timing_shifted_nonlookback_r2_20261124_140226
+2,timing_aligned,0.25,2.0,8.0,1.5,0.0,3,timing_timing_aligned_r2_20261124_140226
+3,timing_aligned,0.25,2.0,8.0,1.5,0.0,3,timing_timing_aligned_r3_20261124_140226
+3,timing_shifted_nonlookback,0.25,2.0,8.0,1.5,4.0,3,timing_timing_shifted_nonlookback_r3_20261124_140226

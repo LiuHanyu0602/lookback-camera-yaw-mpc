@@ -1,0 +1,16 @@
+replicate,route,method,lookback_signal_delay_s,lookback_event_miss_rate,lookback_event_seed,weight_phase_offset,horizon_steps,run_id
+1,complex_c,delay_0p5,0.5,0.0,1101,0.0,3,signal_complex_c_delay_0p5_r1_20261128_204632
+1,complex_c,delay_1p0,1.0,0.0,1101,0.0,3,signal_complex_c_delay_1p0_r1_20261128_204632
+1,complex_c,miss_50,0.0,0.5,1101,0.0,3,signal_complex_c_miss_50_r1_20261128_204632
+2,complex_c,miss_50,0.0,0.5,1102,0.0,3,signal_complex_c_miss_50_r2_20261128_204632
+2,complex_c,delay_1p0,1.0,0.0,1102,0.0,3,signal_complex_c_delay_1p0_r2_20261128_204632
+2,complex_c,delay_0p5,0.5,0.0,1102,0.0,3,signal_complex_c_delay_0p5_r2_20261128_204632
+3,complex_c,delay_1p0,1.0,0.0,1103,0.0,3,signal_complex_c_delay_1p0_r3_20261128_204632
+3,complex_c,delay_0p5,0.5,0.0,1103,0.0,3,signal_complex_c_delay_0p5_r3_20261128_204632
+3,complex_c,miss_50,0.0,0.5,1103,0.0,3,signal_complex_c_miss_50_r3_20261128_204632
+1,reverse,delay_1p0,1.0,0.0,1101,0.0,3,signal_reverse_delay_1p0_r1_20261128_204632
+1,reverse,miss_50,0.0,0.5,1101,0.0,3,signal_reverse_miss_50_r1_20261128_204632
+2,reverse,miss_50,0.0,0.5,1102,0.0,3,signal_reverse_miss_50_r2_20261128_204632
+2,reverse,delay_1p0,1.0,0.0,1102,0.0,3,signal_reverse_delay_1p0_r2_20261128_204632
+3,reverse,delay_1p0,1.0,0.0,1103,0.0,3,signal_reverse_delay_1p0_r3_20261128_204632
+3,reverse,miss_50,0.0,0.5,1103,0.0,3,signal_reverse_miss_50_r3_20261128_204632

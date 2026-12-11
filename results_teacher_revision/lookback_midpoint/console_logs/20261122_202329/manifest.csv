@@ -1,0 +1,7 @@
+replicate,route,method,lambda_lock,lambda_lock_lookback,horizon_steps,run_id
+1,route_a,lb_uniform_mid_route_a,0.7071,0.7071,3,midpoint_route_a_r1_20261122_202329
+1,route_b,lb_uniform_mid_route_b,0.7071,0.7071,3,midpoint_route_b_r1_20261122_202329
+2,route_b,lb_uniform_mid_route_b,0.7071,0.7071,3,midpoint_route_b_r2_20261122_202329
+2,route_a,lb_uniform_mid_route_a,0.7071,0.7071,3,midpoint_route_a_r2_20261122_202329
+3,route_a,lb_uniform_mid_route_a,0.7071,0.7071,3,midpoint_route_a_r3_20261122_202329
+3,route_b,lb_uniform_mid_route_b,0.7071,0.7071,3,midpoint_route_b_r3_20261122_202329

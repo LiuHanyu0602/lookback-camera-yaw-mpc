@@ -1,0 +1,10 @@
+replicate,method,lambda_lock,lambda_lock_lookback,horizon_steps,run_id
+1,lb_uniform_low,0.25,0.25,3,lookback_lb_uniform_low_r1_20261122_162359
+1,lb_event_conditioned,0.25,2.0,3,lookback_lb_event_conditioned_r1_20261122_162359
+1,lb_uniform_high,2.0,2.0,3,lookback_lb_uniform_high_r1_20261122_162359
+2,lb_event_conditioned,0.25,2.0,3,lookback_lb_event_conditioned_r2_20261122_162359
+2,lb_uniform_high,2.0,2.0,3,lookback_lb_uniform_high_r2_20261122_162359
+2,lb_uniform_low,0.25,0.25,3,lookback_lb_uniform_low_r2_20261122_162359
+3,lb_uniform_high,2.0,2.0,3,lookback_lb_uniform_high_r3_20261122_162359
+3,lb_uniform_low,0.25,0.25,3,lookback_lb_uniform_low_r3_20261122_162359
+3,lb_event_conditioned,0.25,2.0,3,lookback_lb_event_conditioned_r3_20261122_162359

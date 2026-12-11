@@ -1,0 +1,10 @@
+replicate,method,horizon_steps,fixed_offset,lambda_lock_lookback,run_id
+1,fixed_offset_045,0,0.45,2.0,route_b_fixed_offset_045_r1_20261122_152737
+1,one_step_active_n1,1,0.45,2.0,route_b_one_step_active_n1_r1_20261122_152737
+1,full_mpc_n3,3,0.45,2.0,route_b_full_mpc_n3_r1_20261122_152737
+2,one_step_active_n1,1,0.45,2.0,route_b_one_step_active_n1_r2_20261122_152737
+2,full_mpc_n3,3,0.45,2.0,route_b_full_mpc_n3_r2_20261122_152737
+2,fixed_offset_045,0,0.45,2.0,route_b_fixed_offset_045_r2_20261122_152737
+3,full_mpc_n3,3,0.45,2.0,route_b_full_mpc_n3_r3_20261122_152737
+3,fixed_offset_045,0,0.45,2.0,route_b_fixed_offset_045_r3_20261122_152737
+3,one_step_active_n1,1,0.45,2.0,route_b_one_step_active_n1_r3_20261122_152737

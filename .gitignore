@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.log
+*.db
+*.db-*
+/logs/
+/figures/
+/results_teacher_revision/**/analysis/
+/results_teacher_revision/day1_v10c_recheck/
+/results_teacher_revision/historical_tables_recalculated/
+/results_teacher_revision/targeted_comparisons/
+/results_teacher_revision/complex_route_c/timing/common_complete_cycles/

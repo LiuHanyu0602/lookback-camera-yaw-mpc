@@ -1,0 +1,7 @@
+replicate,method,fixed_offset,lambda_lock_lookback,run_id
+2,fixed_offset_045,0.45,2.0,fixed_offset_045_r2_20261121_173446
+2,proposed_full_mpc,0.45,2.0,proposed_full_mpc_r2_20261121_173446
+2,mpc_lambda_lb_0,0.45,0.0,mpc_lambda_lb_0_r2_20261121_173446
+3,fixed_offset_045,0.45,2.0,fixed_offset_045_r3_20261121_173446
+3,proposed_full_mpc,0.45,2.0,proposed_full_mpc_r3_20261121_173446
+3,mpc_lambda_lb_0,0.45,0.0,mpc_lambda_lb_0_r3_20261121_173446

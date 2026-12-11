@@ -1,0 +1,42 @@
+<launch>
+  <arg name="run_id" default="continuous_turn_route_b" />
+  <arg name="method" default="route_b_validation" />
+  <arg name="start_fixed_offset" default="false" />
+  <arg name="start_full_mpc" default="false" />
+  <arg name="fixed_offset" default="0.45" />
+  <arg name="lambda_lock" default="0.25" />
+  <arg name="lambda_lock_lookback" default="2.0" />
+  <arg name="fixation_weight_phase_offset" default="0.0" />
+  <arg name="lookback_signal_delay_s" default="0.0" />
+  <arg name="lookback_event_miss_rate" default="0.0" />
+  <arg name="lookback_event_seed" default="0" />
+  <arg name="horizon_steps" default="3" />
+
+  <!-- Route B traverses the validated closed loop in the opposite direction.
+       This changes the turn order/direction while retaining comparable length
+       and known-safe clearance. -->
+  <arg name="route_waypoints"
+       default="-5.42,-3.35;-4.88,-3.20;-4.35,-3.04;-3.89,-2.74;-3.49,-2.36;-3.09,-1.97;-2.74,-1.54;-2.55,-1.03;-2.37,-0.51;-2.12,-0.02;-1.75,0.39;-1.26,0.64;-0.74,0.80;-0.21,0.94;0.34,1.05;0.88,1.15;1.43,1.23;1.99,1.28;2.54,1.30;3.09,1.31;3.64,1.31;4.19,1.20;4.29,0.71;4.50,0.16;4.82,-0.30;5.29,-0.59;5.82,-0.70;6.37,-0.78;6.92,-0.88;7.07,-1.35;6.78,-1.82;6.45,-2.25;6.00,-2.58;5.56,-2.91;5.04,-3.10;4.51,-3.27;3.99,-3.45;3.49,-3.70;2.99,-3.95;2.46,-4.10;1.90,-4.10;1.35,-4.10;0.80,-4.10;0.24,-4.06;-0.32,-3.99;-0.85,-3.92;-0.99,-3.38;-1.14,-2.85;-1.29,-2.31;-1.57,-1.84;-1.93,-1.42;-2.48,-1.33;-3.00,-1.46;-3.46,-1.75;-3.71,-2.25;-4.00,-2.73;-4.37,-3.19;-4.86,-3.34;-5.42,-3.35" />
+
+  <include file="$(find my_sim_worlds)/launch/teacher_smoke_test.launch">
+    <arg name="run_id" value="$(arg run_id)" />
+    <arg name="method" value="$(arg method)" />
+    <arg name="start_fixed_offset" value="$(arg start_fixed_offset)" />
+    <arg name="start_full_mpc" value="$(arg start_full_mpc)" />
+    <arg name="start_target_route" value="true" />
+    <arg name="start_follower" value="true" />
+    <arg name="stop_on_route_finish" value="true" />
+    <arg name="route_waypoints" value="$(arg route_waypoints)" />
+    <arg name="target_speed" value="0.12" />
+    <arg name="route_goal_tolerance" value="0.12" />
+    <arg name="pause_at_waypoint" value="0.0" />
+    <arg name="fixed_offset" value="$(arg fixed_offset)" />
+    <arg name="lambda_lock" value="$(arg lambda_lock)" />
+    <arg name="lambda_lock_lookback" value="$(arg lambda_lock_lookback)" />
+    <arg name="fixation_weight_phase_offset" value="$(arg fixation_weight_phase_offset)" />
+    <arg name="lookback_signal_delay_s" value="$(arg lookback_signal_delay_s)" />
+    <arg name="lookback_event_miss_rate" value="$(arg lookback_event_miss_rate)" />
+    <arg name="lookback_event_seed" value="$(arg lookback_event_seed)" />
+    <arg name="horizon_steps" value="$(arg horizon_steps)" />
+  </include>
+</launch>

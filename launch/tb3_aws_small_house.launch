@@ -1,0 +1,26 @@
+<launch>
+  <arg name="model" default="$(env TURTLEBOT3_MODEL)"/>
+  <arg name="x_pos" default="0.0"/>
+  <arg name="y_pos" default="0.0"/>
+  <arg name="z_pos" default="0.0"/>
+
+  <!-- 1) 启动 AWS small house world -->
+  <include file="$(find aws_robomaker_small_house_world)/launch/view_small_house.launch"/>
+
+  <!-- 2) 加载 TurtleBot3 官方模型 -->
+  <param name="robot_description"
+         command="$(find xacro)/xacro --inorder $(find turtlebot3_description)/urdf/turtlebot3_$(arg model).urdf.xacro" />
+
+  <!-- 3) 发布机器人 TF -->
+  <node pkg="robot_state_publisher"
+        type="robot_state_publisher"
+        name="robot_state_publisher"
+        output="screen"/>
+
+  <!-- 4) 把机器人生成到 Gazebo -->
+  <node pkg="gazebo_ros"
+        type="spawn_model"
+        name="spawn_urdf"
+        output="screen"
+        args="-urdf -model turtlebot3_$(arg model) -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos) -param robot_description" />
+</launch>

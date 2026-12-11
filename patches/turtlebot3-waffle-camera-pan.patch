@@ -1,0 +1,56 @@
+diff --git a/turtlebot3_description/urdf/turtlebot3_waffle.urdf.xacro b/turtlebot3_description/urdf/turtlebot3_waffle.urdf.xacro
+index ee23268..e6a0e37 100644
+--- a/turtlebot3_description/urdf/turtlebot3_waffle.urdf.xacro
++++ b/turtlebot3_description/urdf/turtlebot3_waffle.urdf.xacro
+@@ -190,13 +190,25 @@
+     </inertial>
+   </link>
+ 
+-  <joint name="camera_joint" type="fixed">
++  <joint name="camera_pan_joint" type="revolute">
+     <origin xyz="0.064 -0.065 0.094" rpy="0 0 0"/>
+     <parent link="base_link"/>
+     <child link="camera_link"/>
++    <axis xyz="0 0 1"/>
++    <limit lower="-1.57" upper="1.57" effort="1.0" velocity="1.0"/>
++    <dynamics damping="0.1" friction="0.0"/>
+   </joint>
+ 
+   <link name="camera_link">
++    <!-- ACTIVE_CAMERA_LINK_INERTIAL_FOR_PAN_JOINT -->
++    <inertial>
++      <origin xyz="0 0 0" rpy="0 0 0"/>
++      <mass value="0.035"/>
++      <inertia ixx="0.0001" ixy="0.0" ixz="0.0"
++               iyy="0.0001" iyz="0.0"
++               izz="0.0001"/>
++    </inertial>
++
+     <visual>
+      <origin xyz="0 0 0" rpy="1.57 0 1.57"/>
+       <geometry>
+@@ -248,4 +260,24 @@
+   </joint>
+   <link name="camera_depth_optical_frame"/>
+ 
++
++  <!-- Camera pan joint transmission for ros_control -->
++  <transmission name="camera_pan_transmission">
++    <type>transmission_interface/SimpleTransmission</type>
++    <joint name="camera_pan_joint">
++      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
++    </joint>
++    <actuator name="camera_pan_motor">
++      <hardwareInterface>hardware_interface/PositionJointInterface</hardwareInterface>
++      <mechanicalReduction>1</mechanicalReduction>
++    </actuator>
++  </transmission>
++
++  <!-- Gazebo ros_control plugin -->
++  <gazebo>
++    <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
++      <robotNamespace>/</robotNamespace>
++    </plugin>
++  </gazebo>
++
+ </robot>

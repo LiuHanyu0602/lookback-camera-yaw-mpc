@@ -1,0 +1,106 @@
+<launch>
+  <arg name="run_id" default="smoke_test" />
+  <arg name="method" default="stationary_smoke_test" />
+  <arg name="start_fixed_offset" default="false" />
+  <arg name="start_full_mpc" default="false" />
+  <arg name="start_target_route" default="false" />
+  <arg name="start_follower" default="false" />
+  <arg name="stop_on_route_finish" default="false" />
+  <arg name="route_waypoints" default="-5.42,-3.35;-4.35,-3.35" />
+  <arg name="target_speed" default="0.12" />
+  <arg name="route_goal_tolerance" default="0.12" />
+  <arg name="pause_at_waypoint" default="0.0" />
+  <arg name="fixed_offset" default="0.45" />
+  <arg name="lambda_lock" default="0.25" />
+  <arg name="lambda_lock_lookback" default="2.0" />
+  <arg name="fixation_weight_phase_offset" default="0.0" />
+  <arg name="lookback_signal_delay_s" default="0.0" />
+  <arg name="lookback_event_miss_rate" default="0.0" />
+  <arg name="lookback_event_seed" default="0" />
+  <arg name="lookback_phase" default="0.0" />
+  <arg name="horizon_steps" default="3" />
+  <arg name="main_x" default="-6.62" />
+  <arg name="main_y" default="-3.35" />
+  <arg name="target_x" default="-5.42" />
+  <arg name="target_y" default="-3.35" />
+
+  <include file="$(find my_sim_worlds)/launch/tb3_aws_small_house.launch">
+    <arg name="model" value="waffle" />
+    <arg name="x_pos" value="$(arg main_x)" />
+    <arg name="y_pos" value="$(arg main_y)" />
+    <arg name="z_pos" value="0.02" />
+  </include>
+
+  <node pkg="gazebo_ros"
+        type="spawn_model"
+        name="spawn_target_bot_physics"
+        output="screen"
+        args="-sdf -file $(find my_sim_worlds)/models/target_bot_physics/model.sdf -model target_bot -x $(arg target_x) -y $(arg target_y) -z 0.02 -Y 0.0" />
+
+  <rosparam command="load" file="$(find my_sim_worlds)/config/camera_controllers.yaml" />
+  <node pkg="controller_manager"
+        type="spawner"
+        name="camera_controller_spawner"
+        output="screen"
+        args="joint_state_controller camera_pan_position_controller" />
+
+  <include file="$(find my_sim_worlds)/launch/rtabmap_depth_no_viz.launch" />
+
+  <node pkg="my_sim_worlds"
+        type="common_experiment_evaluator.py"
+        name="common_experiment_evaluator"
+        output="screen">
+    <param name="method" value="$(arg method)" />
+    <param name="run_id" value="$(arg run_id)" />
+    <param name="map_topic" value="/grid_map" />
+    <param name="lookback_phase" value="$(arg lookback_phase)" />
+  </node>
+
+  <node if="$(arg start_target_route)"
+        pkg="my_sim_worlds"
+        type="fixed_target_route_cmdvel.py"
+        name="fixed_target_route_cmdvel"
+        required="$(arg stop_on_route_finish)"
+        output="screen">
+    <param name="waypoints" value="$(arg route_waypoints)" />
+    <param name="speed" value="$(arg target_speed)" />
+    <param name="goal_tolerance" value="$(arg route_goal_tolerance)" />
+    <param name="pause_at_waypoint" value="$(arg pause_at_waypoint)" />
+    <param name="loop" value="false" />
+    <param name="start_delay" value="8.0" />
+  </node>
+
+  <node if="$(arg start_follower)"
+        pkg="my_sim_worlds"
+        type="gt_follow_simple.py"
+        name="gt_follow_simple"
+        output="screen" />
+
+  <node if="$(arg start_fixed_offset)"
+        pkg="my_sim_worlds"
+        type="active_camera_fixed_offset_logger.py"
+        name="active_camera_fixed_offset_logger"
+        output="screen">
+    <param name="fixed_offset" value="$(arg fixed_offset)" />
+    <param name="experiment_name" value="fixed_offset_pilot_$(arg run_id)" />
+    <param name="log_dir" value="$(find my_sim_worlds)/results_teacher_revision/runs/internal" />
+  </node>
+
+  <node if="$(arg start_full_mpc)"
+        pkg="my_sim_worlds"
+        type="active_camera_full_mpc_logger.py"
+        name="active_camera_full_mpc_logger"
+        output="screen">
+    <param name="grid_topic" value="/grid_map" />
+    <param name="lambda_lock" value="$(arg lambda_lock)" />
+    <param name="lambda_lock_lookback" value="$(arg lambda_lock_lookback)" />
+    <param name="lookback_phase" value="$(arg lookback_phase)" />
+    <param name="fixation_weight_phase_offset" value="$(arg fixation_weight_phase_offset)" />
+    <param name="lookback_signal_delay_s" value="$(arg lookback_signal_delay_s)" />
+    <param name="lookback_event_miss_rate" value="$(arg lookback_event_miss_rate)" />
+    <param name="lookback_event_seed" value="$(arg lookback_event_seed)" />
+    <param name="horizon_steps" value="$(arg horizon_steps)" />
+    <param name="experiment_name" value="$(arg method)_$(arg run_id)" />
+    <param name="log_dir" value="$(find my_sim_worlds)/results_teacher_revision/runs/internal" />
+  </node>
+</launch>
